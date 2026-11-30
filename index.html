@@ -1,0 +1,897 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Study Buddy</title>
+
+<style>
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #0f172a;
+
+    color: #f8fafc;
+
+}
+
+header {
+
+    background: #1e293b;
+
+    text-align: center;
+
+    padding: 25px;
+
+}
+
+header h1 {
+
+    color: #60a5fa;
+
+    margin: 0;
+
+}
+
+header p {
+
+    color: #94a3b8;
+
+}
+
+.container {
+
+    max-width: 850px;
+
+    margin: auto;
+
+    padding: 20px;
+
+}
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+
+}
+
+.stat {
+
+    background: #1e293b;
+
+    padding: 15px 8px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+}
+
+.stat h2 {
+
+    color: #60a5fa;
+
+    margin: 8px 0;
+
+}
+
+.stat p {
+
+    color: #94a3b8;
+
+    font-size: 13px;
+
+    margin: 0;
+
+}
+
+.card {
+
+    background: #1e293b;
+
+    padding: 20px;
+
+    border-radius: 14px;
+
+    margin-bottom: 20px;
+
+    border: 1px solid #334155;
+
+}
+
+input, select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    border: 1px solid #475569;
+
+    background: #0f172a;
+
+    color: white;
+
+    font-size: 15px;
+
+    margin: 7px 0;
+
+}
+
+button {
+
+    background: #2563eb;
+
+    color: white;
+
+    padding: 12px 16px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    margin-top: 8px;
+
+}
+
+button:hover {
+
+    background: #1d4ed8;
+
+}
+
+.delete {
+
+    background: #7f1d1d;
+
+    padding: 8px 12px;
+
+}
+
+.subject {
+
+    background: #0f172a;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    margin-top: 15px;
+
+    border: 1px solid #334155;
+
+}
+
+.subject h3 {
+
+    color: #93c5fd;
+
+    overflow-wrap: anywhere;
+
+}
+
+.topic {
+
+    background: #334155;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    margin-top: 10px;
+
+}
+
+.topic-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.topic-row span {
+
+    flex: 1;
+
+    overflow-wrap: anywhere;
+
+}
+
+.topic-row input {
+
+    width: 20px;
+
+    margin: 0;
+
+}
+
+.done {
+
+    color: #86efac;
+
+    text-decoration: line-through;
+
+}
+
+.progress-bg {
+
+    height: 12px;
+
+    background: #334155;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin: 15px 0;
+
+}
+
+.progress-fill {
+
+    height: 100%;
+
+    width: 0%;
+
+    background: #22c55e;
+
+    transition: width 0.3s;
+
+}
+
+.advisor {
+
+    border: 1px solid #2563eb;
+
+    background: #172554;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+}
+
+.advisor h3 {
+
+    color: #93c5fd;
+
+}
+
+.small {
+
+    color: #94a3b8;
+
+    font-size: 13px;
+
+}
+
+footer {
+
+    text-align: center;
+
+    color: #64748b;
+
+    padding: 25px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>📚 Smart Study Buddy</h1>
+
+    <p>Study smarter. Achieve more.</p>
+
+</header>
+
+<div class="container">
+
+<div class="stats">
+
+    <div class="stat">
+
+        <p>Subjects</p>
+
+        <h2 id="subjectCount">0</h2>
+
+    </div>
+
+    <div class="stat">
+
+        <p>Completed</p>
+
+        <h2 id="completedCount">0</h2>
+
+    </div>
+
+    <div class="stat">
+
+        <p>Total XP</p>
+
+        <h2 id="xpCount">0</h2>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h2>📊 My Progress</h2>
+
+    <div class="progress-bg">
+
+        <div class="progress-fill" id="progressFill"></div>
+
+    </div>
+
+    <p id="progressText">0% completed</p>
+
+    <h3 id="levelText">Level 1</h3>
+
+</div>
+
+<div class="card">
+
+    <h2>🧠 Smart Revision Advisor</h2>
+
+    <div class="advisor">
+
+        <h3 id="recommendation">Add topics to get your first recommendation!</h3>
+
+        <p id="recommendationDetails">
+
+            Your advisor will prioritize difficult and important topics.
+
+        </p>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h2>➕ Add Subject</h2>
+
+    <input id="subjectInput" placeholder="Subject name">
+
+    <button onclick="addSubject()">Add Subject</button>
+
+</div>
+
+<div class="card">
+
+    <h2>📖 My Subjects</h2>
+
+    <div id="subjects"></div>
+
+</div>
+
+</div>
+
+<footer>
+
+    Smart Study Buddy · Your personal study planner
+
+</footer>
+
+<script>
+
+let subjects = [];
+
+try {
+
+    subjects = JSON.parse(
+
+        localStorage.getItem("studyBuddyData")
+
+    ) || [];
+
+} catch (error) {
+
+    subjects = [];
+
+}
+
+subjects.forEach(subject => {
+
+    subject.topics.forEach(topic => {
+
+        if (!topic.difficulty) topic.difficulty = "Medium";
+
+        if (!topic.importance) topic.importance = "Medium";
+
+    });
+
+});
+
+function saveData() {
+
+    localStorage.setItem(
+
+        "studyBuddyData",
+
+        JSON.stringify(subjects)
+
+    );
+
+}
+
+function addSubject() {
+
+    const input = document.getElementById("subjectInput");
+
+    const name = input.value.trim();
+
+    if (!name) {
+
+        alert("Enter a subject name!");
+
+        return;
+
+    }
+
+    subjects.push({
+
+        id: Date.now(),
+
+        name: name,
+
+        topics: []
+
+    });
+
+    input.value = "";
+
+    saveData();
+
+    render();
+
+}
+
+function addTopic(subjectId) {
+
+    const input = document.getElementById("topicInput" + subjectId);
+
+    const name = input.value.trim();
+
+    if (!name) {
+
+        alert("Enter a topic!");
+
+        return;
+
+    }
+
+    const subject = subjects.find(s => s.id === subjectId);
+
+    subject.topics.push({
+
+        id: Date.now(),
+
+        name: name,
+
+        completed: false,
+
+        difficulty: "Medium",
+
+        importance: "Medium"
+
+    });
+
+    input.value = "";
+
+    saveData();
+
+    render();
+
+}
+
+function toggleTopic(subjectId, topicId) {
+
+    const subject = subjects.find(s => s.id === subjectId);
+
+    const topic = subject.topics.find(t => t.id === topicId);
+
+    topic.completed = !topic.completed;
+
+    saveData();
+
+    render();
+
+}
+
+function updateTopic(subjectId, topicId, field, value) {
+
+    const subject = subjects.find(s => s.id === subjectId);
+
+    const topic = subject.topics.find(t => t.id === topicId);
+
+    topic[field] = value;
+
+    saveData();
+
+    render();
+
+}
+
+function deleteTopic(subjectId, topicId) {
+
+    const subject = subjects.find(s => s.id === subjectId);
+
+    subject.topics = subject.topics.filter(
+
+        t => t.id !== topicId
+
+    );
+
+    saveData();
+
+    render();
+
+}
+
+function deleteSubject(subjectId) {
+
+    if (!confirm("Delete this subject?")) return;
+
+    subjects = subjects.filter(s => s.id !== subjectId);
+
+    saveData();
+
+    render();
+
+}
+
+function getPriority(topic) {
+
+    const difficulty = {
+
+        Easy: 1,
+
+        Medium: 2,
+
+        Hard: 3
+
+    };
+
+    const importance = {
+
+        Low: 1,
+
+        Medium: 2,
+
+        High: 3
+
+    };
+
+    return difficulty[topic.difficulty] * 2
+
+        + importance[topic.importance] * 3;
+
+}
+
+function render() {
+
+    const container = document.getElementById("subjects");
+
+    container.innerHTML = "";
+
+    let total = 0;
+
+    let completed = 0;
+
+    let unfinished = [];
+
+    subjects.forEach(subject => {
+
+        subject.topics.forEach(topic => {
+
+            total++;
+
+            if (topic.completed) {
+
+                completed++;
+
+            } else {
+
+                unfinished.push({
+
+                    subject: subject.name,
+
+                    topic: topic
+
+                });
+
+            }
+
+        });
+
+    });
+
+    const xp = completed * 10;
+
+    const percentage = total
+
+        ? Math.round(completed / total * 100)
+
+        : 0;
+
+    document.getElementById("subjectCount").textContent =
+
+        subjects.length;
+
+    document.getElementById("completedCount").textContent =
+
+        completed;
+
+    document.getElementById("xpCount").textContent = xp;
+
+    document.getElementById("progressFill").style.width =
+
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+
+        percentage + "% completed";
+
+    document.getElementById("levelText").textContent =
+
+        "⭐ Level " + (Math.floor(xp / 100) + 1);
+
+    unfinished.sort((a, b) =>
+
+        getPriority(b.topic) - getPriority(a.topic)
+
+    );
+
+    const recommendation =
+
+        document.getElementById("recommendation");
+
+    const details =
+
+        document.getElementById("recommendationDetails");
+
+    if (unfinished.length > 0) {
+
+        const best = unfinished[0];
+
+        recommendation.textContent =
+
+            "Next: " + best.topic.name;
+
+        details.textContent =
+
+            "Subject: " + best.subject +
+
+            " · Difficulty: " + best.topic.difficulty +
+
+            " · Importance: " + best.topic.importance;
+
+    } else {
+
+        recommendation.textContent =
+
+            total === 0
+
+            ? "Add topics to get your first recommendation!"
+
+            : "Excellent! All topics completed.";
+
+        details.textContent =
+
+            total === 0
+
+            ? "Your advisor will prioritize difficult and important topics."
+
+            : "You've completed your current study plan.";
+
+    }
+
+    if (subjects.length === 0) {
+
+        container.innerHTML =
+
+            '<p class="small">No subjects yet. Add your first subject!</p>';
+
+        return;
+
+    }
+
+    subjects.forEach(subject => {
+
+        const div = document.createElement("div");
+
+        div.className = "subject";
+
+        const title = document.createElement("h3");
+
+        title.textContent = subject.name;
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.className = "delete";
+
+        deleteButton.textContent = "Delete Subject";
+
+        deleteButton.onclick = () => deleteSubject(subject.id);
+
+        div.appendChild(title);
+
+        div.appendChild(deleteButton);
+
+        const input = document.createElement("input");
+
+        input.id = "topicInput" + subject.id;
+
+        input.placeholder = "Enter a study topic";
+
+        div.appendChild(input);
+
+        const addButton = document.createElement("button");
+
+        addButton.textContent = "Add Topic";
+
+        addButton.onclick = () => addTopic(subject.id);
+
+        div.appendChild(addButton);
+
+        subject.topics.forEach(topic => {
+
+            const box = document.createElement("div");
+
+            box.className = "topic";
+
+            const row = document.createElement("div");
+
+            row.className = "topic-row";
+
+            const checkbox = document.createElement("input");
+
+            checkbox.type = "checkbox";
+
+            checkbox.checked = topic.completed;
+
+            checkbox.onchange = () =>
+
+                toggleTopic(subject.id, topic.id);
+
+            const name = document.createElement("span");
+
+            name.textContent = topic.name;
+
+            if (topic.completed) name.className = "done";
+
+            const remove = document.createElement("button");
+
+            remove.className = "delete";
+
+            remove.textContent = "×";
+
+            remove.onclick = () =>
+
+                deleteTopic(subject.id, topic.id);
+
+            row.appendChild(checkbox);
+
+            row.appendChild(name);
+
+            row.appendChild(remove);
+
+            box.appendChild(row);
+
+            const difficulty = document.createElement("select");
+
+            ["Easy", "Medium", "Hard"].forEach(value => {
+
+                const option = document.createElement("option");
+
+                option.value = value;
+
+                option.textContent = "Difficulty: " + value;
+
+                difficulty.appendChild(option);
+
+            });
+
+            difficulty.value = topic.difficulty;
+
+            difficulty.onchange = () =>
+
+                updateTopic(
+
+                    subject.id,
+
+                    topic.id,
+
+                    "difficulty",
+
+                    difficulty.value
+
+                );
+
+            box.appendChild(difficulty);
+
+            const importance = document.createElement("select");
+
+            ["Low", "Medium", "High"].forEach(value => {
+
+                const option = document.createElement("option");
+
+                option.value = value;
+
+                option.textContent = "Importance: " + value;
+
+                importance.appendChild(option);
+
+            });
+
+            importance.value = topic.importance;
+
+            importance.onchange = () =>
+
+                updateTopic(
+
+                    subject.id,
+
+                    topic.id,
+
+                    "importance",
+
+                    importance.value
+
+                );
+
+            box.appendChild(importance);
+
+            div.appendChild(box);
+
+        });
+
+        container.appendChild(div);
+
+    });
+
+}
+
+render();
+
+</script>
+
+</body>
+
+</html>
